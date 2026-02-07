@@ -1,0 +1,33 @@
+fraud_detection:
+  model_type: xgboost
+  params:
+    n_estimators: 500
+    max_depth: 8
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    eval_metric: aucpr
+    early_stopping_rounds: 50
+  threshold: 0.5
+
+risk_triage:
+  model_type: lightgbm
+  params:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.1
+    num_leaves: 31
+    objective: multiclass
+    num_class: 3
+  priority_labels: [LOW, MEDIUM, HIGH]
+
+churn_prediction:
+  model_type: cox_ph
+  params:
+    penalizer: 0.01
+    l1_ratio: 0.1
+
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
